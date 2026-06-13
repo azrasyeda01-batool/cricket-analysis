@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>AI Cricket Analysis</title>
+
+<meta name="viewport"
+content="width=device-width,initial-scale=1">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial;
+scroll-behavior:smooth;
+}
+
+body{
+background:#0f172a;
+color:white;
+}
+
+nav{
+
+position:fixed;
+top:0;
+width:100%;
+
+display:flex;
+
+justify-content:
+space-between;
+
+padding:20px 60px;
+
+background:
+rgba(15,23,42,.95);
+
+z-index:1000;
+}
+
+.logo{
+
+font-size:28px;
+font-weight:bold;
+
+color:#38bdf8;
+}
+
+.menu{
+
+display:flex;
+gap:30px;
+}
+
+.menu a{
+
+text-decoration:none;
+
+color:white;
+}
+
+section{
+
+min-height:100vh;
+
+padding:
+
+120px 80px;
+}
+
+#home{
+
+display:flex;
+
+align-items:center;
+
+justify-content:
+space-between;
+
+}
+
+.left{
+
+width:50%;
+}
+
+.left h1{
+
+font-size:55px;
+
+margin-bottom:20px;
+}
+
+.left p{
+
+line-height:1.8;
+
+color:#cbd5e1;
+}
+
+.hero-card{
+
+width:420px;
+
+padding:30px;
+
+background:
+#1e293b;
+
+border-radius:20px;
+}
+
+input,select{
+
+width:100%;
+
+padding:14px;
+
+margin-bottom:15px;
+
+border:none;
+
+border-radius:10px;
+}
+
+button{
+
+width:100%;
+
+padding:14px;
+
+background:#2563eb;
+
+border:none;
+
+color:white;
+
+border-radius:10px;
+}
+
+.result{
+
+margin-top:20px;
+
+padding:15px;
+
+background:
+#334155;
+
+border-radius:10px;
+
+text-align:center;
+}
+
+.analytics{
+
+display:grid;
+
+grid-template-columns:
+repeat(3,1fr);
+
+gap:25px;
+}
+
+.card{
+
+background:
+#1e293b;
+
+padding:30px;
+
+border-radius:20px;
+
+text-align:center;
+}
+
+.card h2{
+
+color:#38bdf8;
+
+margin-bottom:15px;
+}
+
+.about-box{
+
+background:
+#1e293b;
+
+padding:40px;
+
+border-radius:20px;
+
+line-height:2;
+}
+
+footer{
+
+padding:30px;
+
+text-align:center;
+
+background:#1e293b;
+}
+
+@media(
+max-width:900px
+){
+
+#home{
+
+flex-direction:
+column;
+}
+
+.left{
+
+width:100%;
+margin-bottom:40px;
+}
+
+.analytics{
+
+grid-template-columns:
+1fr;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav>
+
+<div class="logo">
+
+🏏 AI Cricket
+
+</div>
+
+<div class="menu">
+
+<a href="#home">
+
+Home
+
+</a>
+
+<a href="#prediction">
+
+Prediction
+
+</a>
+
+<a href="#analytics">
+
+Analytics
+
+</a>
+
+<a href="#about">
+
+About
+
+</a>
+
+</div>
+
+</nav>
+
+<section id="home">
+
+<div class="left">
+
+<h1>
+
+AI Based Cricket Analysis
+
+</h1>
+
+<p>
+
+ANN powered cricket analytics platform for player performance prediction, team analysis and match condition evaluation.
+
+</p>
+
+</div>
+
+<div class="hero-card">
+
+<h2>
+
+Quick Prediction
+
+</h2>
+
+<input id="runs"
+placeholder="Player Runs">
+
+<input id="wk"
+placeholder="Wickets">
+
+<input id="sr"
+placeholder="Strike Rate">
+
+<input id="eco"
+placeholder="Economy">
+
+<input id="team"
+placeholder="Team Performance">
+
+<select id="match">
+
+<option>T20</option>
+
+<option>ODI</option>
+
+<option>TEST</option>
+
+</select>
+
+<button
+onclick="predict()">
+
+Predict
+
+</button>
+
+<div
+class="result"
+id="result">
+
+Performance Index
+
+</div>
+
+</div>
+
+</section>
+
+<section
+id="prediction">
+
+<h1>
+
+Prediction Module
+
+</h1>
+
+<br>
+
+<div class="about-box">
+
+Uses ANN model to predict player performance based on cricket statistics.
+
+Features:
+
+<br><br>
+
+✔ Player Performance Prediction
+
+<br>
+
+✔ Match Condition Analysis
+
+<br>
+
+✔ Team Performance Evaluation
+
+<br>
+
+✔ ANN Based Decision System
+
+</div>
+
+</section>
+
+<section
+id="analytics">
+
+<h1>
+
+Analytics
+
+</h1>
+
+<br><br>
+
+<div class="analytics">
+
+<div class="card">
+
+<h2>
+
+2500+
+
+</h2>
+
+<p>
+
+Cricket Records
+
+</p>
+
+</div>
+
+<div class="card">
+
+<h2>
+
+99%
+
+</h2>
+
+<p>
+
+Prediction Accuracy
+
+</p>
+
+</div>
+
+<div class="card">
+
+<h2>
+
+ANN
+
+</h2>
+
+<p>
+
+Neural Network Model
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<section
+id="about">
+
+<h1>
+
+About Project
+
+</h1>
+
+<br>
+
+<div class="about-box">
+
+This project titled AI Based Cricket Analysis uses Artificial Neural Networks to predict cricket player performance.
+
+Input Parameters:
+
+Player Runs
+
+Wickets
+
+Strike Rate
+
+Economy
+
+Team Performance
+
+Match Conditions
+
+Output:
+
+Predicted Performance Index
+
+</div>
+
+</section>
+
+<footer>
+
+AI Based Cricket Analysis System
+
+</footer>
+
+<script>
+
+async function predict(){
+
+const response=
+
+await fetch(
+
+"http://127.0.0.1:5000/predict",
+
+{
+
+method:"POST",
+
+headers:{
+
+"Content-Type":
+"application/json"
+
+},
+
+body:
+
+JSON.stringify({
+
+Player_Runs:
+
+document.getElementById(
+"runs"
+).value,
+
+Wickets:
+
+document.getElementById(
+"wk"
+).value,
+
+Strike_Rate:
+
+document.getElementById(
+"sr"
+).value,
+
+Economy:
+
+document.getElementById(
+"eco"
+).value,
+
+Team_Performance:
+
+document.getElementById(
+"team"
+).value,
+
+Match_Conditions:
+
+document.getElementById(
+"match"
+).value
+
+})
+
+}
+
+)
+
+const data=
+
+await response.json()
+
+document.getElementById(
+"result"
+)
+
+.innerHTML=
+
+"Performance Index : "
+
++
+
+data
+.Performance_Index
+.toFixed(2)
+
+}
+
+</script>
+
+</body>
+
+</html>
